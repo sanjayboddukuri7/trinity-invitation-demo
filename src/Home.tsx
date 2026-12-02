@@ -21,7 +21,7 @@ const FEATURES = [
 
 export function Home() {
   useEffect(() => {
-    document.title = 'Trinity Invitation (Prototype) — digital invitation models by Trinity Tech';
+    document.title = 'Invitation (Prototype) — digital invitation models by Trinity Tech';
   }, []);
 
   return (
@@ -194,7 +194,7 @@ export function Home() {
 
       <footer className="border-t border-white/10">
         <div className="wrap py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/50">
-          <p><b className="text-white">Trinity Invitation (Prototype)</b> is a prototype by Trinity Tech.</p>
+          <p><b className="text-white">Invitation (Prototype)</b> is a prototype by Trinity Tech.</p>
           <TrinityCredit dark />
         </div>
       </footer>

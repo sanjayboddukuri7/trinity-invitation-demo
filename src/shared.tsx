@@ -9,7 +9,7 @@ import type { Invite, InviteEvent } from './invites';
 export const TRINITY_URL = 'https://trinity-tech.vercel.app';
 export const START_PROJECT_URL = `${TRINITY_URL}/project?category=${encodeURIComponent('Event / Wedding Invitation')}`;
 export const trinityWhatsapp = (about: string) =>
-  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Trinity Invitation (Prototype) and would like a digital invitation.`)}`;
+  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Invitation (Prototype) and would like a digital invitation.`)}`;
 
 const ICONS: Record<string, LucideIcon> = {
   sun: Sun, music: Music, heart: Heart, sparkles: Sparkles, party: PartyPopper, flame: Flame, utensils: Utensils, gem: Gem,
@@ -116,7 +116,7 @@ export function calendarUrl(invite: Invite, e: InviteEvent) {
     action: 'TEMPLATE',
     text: `${e.name} · ${invite.names}`,
     dates: `${gcal(start)}/${gcal(end)}`,
-    details: `${e.note ?? ''}\nSample invitation from Trinity Invitation (Prototype) by Trinity Tech.`,
+    details: `${e.note ?? ''}\nSample invitation from Invitation (Prototype) by Trinity Tech.`,
     location: `${e.venue}, ${e.area}`,
   });
   return `https://calendar.google.com/calendar/render?${p.toString()}`;

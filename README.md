@@ -1,4 +1,4 @@
-# Trinity Invitation (Prototype)
+# Invitation (Prototype)
 
 A prototype by [Trinity Tech](https://trinity-tech.vercel.app) that explains **what a digital invitation is** and shows **4 working invitation models**.
 

@@ -19,7 +19,7 @@ export function Invitation({ invite }: { invite: Invite }) {
   const music = useRef<Music | null>(null);
 
   useEffect(() => {
-    document.title = `${invite.names} · ${invite.kind} invitation — Trinity Invitation (Prototype)`;
+    document.title = `${invite.names} · ${invite.kind} invitation — Invitation (Prototype)`;
     music.current = new Music(invite.melody);
     return () => music.current?.stop();
   }, [invite]);
@@ -393,7 +393,7 @@ function Footer({ invite, next }: { invite: Invite; next?: Invite }) {
       <div className="mt-10 card p-6 font-sans">
         <p className="text-sm text-ink-soft">
           This is a sample <b className="text-ink">{invite.kind.toLowerCase()}</b> invitation from{' '}
-          <a href="#/" className="font-semibold text-brand hover:underline">Trinity Invitation (Prototype)</a> by{' '}
+          <a href="#/" className="font-semibold text-brand hover:underline">Invitation (Prototype)</a> by{' '}
           <a href={TRINITY_URL} target="_blank" rel="noreferrer" className="font-semibold text-brand hover:underline">Trinity Tech</a>.
           The names, venues and dates are made up.
         </p>
