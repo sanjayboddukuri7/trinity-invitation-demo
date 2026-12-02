@@ -37,6 +37,9 @@ export interface Invite {
   events: InviteEvent[];
   story?: { title: string; items: { when: string; text: string }[] };
   gallery: string[];
+  /** Unsplash photos for the gallery (same order as the captions) and the wide photo band. */
+  photos: [string, string][];
+  band: [string, string];
   rsvp: { title: string; text: string; pickEvents: boolean; maxGuests: number };
   hosts: string;
 }
@@ -82,6 +85,8 @@ export const INVITES: Invite[] = [
       ],
     },
     gallery: ['First meeting', 'Engagement', 'Pre-wedding shoot', 'Families together', 'Our favourite trip', 'Just us'],
+    photos: [['1722952934708-749c22eb2e58', 'artosuraj'], ['1542042161784-26ab9e041e89', 'kography'], ['1630526720753-aa4e71acf67d', 'studiowilliams'], ['1587271407850-8d438ca9fdf2', 'amishthakkar'], ['1735052712464-9d24b69be5f5', 'ikshanaproductions'], ['1599462616558-2b75fd26a283', 'mohit_0307']],
+    band: ['1587271636175-90d58cdad458', 'amishthakkar'],
     rsvp: { title: 'Will you join us?', text: 'Please let us know by one week before the wedding.', pickEvents: true, maxGuests: 6 },
     hosts: 'With love, the Reddy and Sharma families',
   },
@@ -122,6 +127,8 @@ export const INVITES: Invite[] = [
       ],
     },
     gallery: ['Day one', 'First smile', 'First bath', 'Crawling!', 'First steps', 'Ready to party'],
+    photos: [['1533483595632-c5f0e57a1936', 'mroz'], ['1617331140180-e8262094733a', 'chrishcush'], ['1552788960-65fcafe071a5', 'chrishcush'], ['1774641374227-866fa0f0adf7', 'brookebalentine'], ['1757693075207-32944391b4de', 'joshbduncan'], ['1631397831385-b6023fd545ac', 'itsmaemedia']],
+    band: ['1530103862676-de8c9debad1d', 'adigold1'],
     rsvp: { title: 'Can you come?', text: 'Tell us how many grown-ups and little ones are coming.', pickEvents: false, maxGuests: 8 },
     hosts: 'With love, Kiran & Divya',
   },
@@ -154,7 +161,9 @@ export const INVITES: Invite[] = [
       { name: 'Gruhapravesam & Pooja', icon: 'flame', dayOffset: 0, start: '07:00', end: '11:00', venue: 'Our new home', area: 'Sample Colony, Vijayawada', note: 'Auspicious time: 7:18 am' },
       { name: 'Lunch', icon: 'utensils', dayOffset: 0, start: '12:30', end: '15:00', venue: 'Our new home', area: 'Sample Colony, Vijayawada', note: 'Traditional vegetarian meal on banana leaf' },
     ],
-    gallery: ['The house', 'Living room', 'Pooja room', 'Garden', 'Rooftop view', 'Family'],
+    gallery: ['The keys', 'Living room', 'Pooja room', 'Rangoli at the door', 'Our new home', 'Lamps for luck'],
+    photos: [['1560518883-ce09059eeffa', 'tierramallorca'], ['1667375186016-db03fabfc259', 'idlunked'], ['1695824397932-1997eeafa4ae', 'thejenishghadiya_'], ['1635192592106-77a5aacbe1a3', 'artsy_lens21'], ['1745301558339-44eb3217d5da', 'spl_interiors'], ['1605292356183-a77d0a9c9d1d', 'umeshsonii']],
+    band: ['1700403455026-3559b076ff03', 'gladshots'],
     rsvp: { title: 'Will you be there?', text: 'It helps us plan the lunch. Thank you!', pickEvents: true, maxGuests: 10 },
     hosts: 'Venkat Rao, Lakshmi & family',
   },
@@ -196,6 +205,8 @@ export const INVITES: Invite[] = [
       ],
     },
     gallery: ['College days', 'The proposal', 'The ring', 'Trip to Goa', 'With family', 'Us'],
+    photos: [['1617376431454-8195cf1fd668', 'albarebecca'], ['1583132648365-db96e1ea0c42', 'leo_visions_'], ['1605100804763-247f67b3557e', 'sabrinnaringquist'], ['1506014299253-3725319c0f69', 'huuduong'], ['1779475559689-a19f9c339352', 'jonicdao'], ['1564020435666-f67ed5319a32', 'tannht']],
+    band: ['1621801306185-8c0ccf9c8eb8', 'lovearya'],
     rsvp: { title: 'Celebrate with us?', text: 'Kindly reply so we can save your seat.', pickEvents: false, maxGuests: 4 },
     hosts: 'With love, Rahul & Priya',
   },

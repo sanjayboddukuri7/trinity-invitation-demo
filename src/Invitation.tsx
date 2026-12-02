@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import {
-  CalendarPlus, Check, Clock, ImageIcon, MapPin, Minus, Navigation, Plus, Share2, Users, Volume2, VolumeX, MessageCircle, ArrowUpRight,
+  CalendarPlus, Check, Clock, MapPin, Minus, Navigation, Plus, Share2, Users, Volume2, VolumeX, MessageCircle, ArrowUpRight,
 } from 'lucide-react';
 import { INVITES, type Invite } from './invites';
 import { OrnamentArt } from './ornaments';
@@ -43,6 +43,7 @@ export function Invitation({ invite }: { invite: Invite }) {
 
       <main className="max-w-2xl mx-auto px-4 sm:px-6 pb-28">
         <Hero invite={invite} />
+        <PhotoBand invite={invite} />
         <Message invite={invite} />
         <Events invite={invite} />
         {invite.story && <Story invite={invite} />}
@@ -114,7 +115,7 @@ function Countdown({ target }: { target: Date }) {
     <div className="mt-8 grid grid-cols-4 gap-2 max-w-sm mx-auto">
       {[{ v: c.days, l: 'Days' }, { v: c.hours, l: 'Hours' }, { v: c.mins, l: 'Minutes' }, { v: c.secs, l: 'Seconds' }].map(x => (
         <div key={x.l} className="rounded-2xl bg-white border border-line py-3 shadow-soft">
-          <div className="font-display text-3xl font-bold text-brand tabular-nums leading-none">{String(x.v).padStart(2, '0')}</div>
+          <div className="h-[30px] overflow-hidden"><AnimatePresence mode="popLayout" initial={false}><motion.div key={x.v} initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }} transition={{ duration: 0.35 }} className="font-display text-3xl font-bold text-brand tabular-nums leading-none">{String(x.v).padStart(2, '0')}</motion.div></AnimatePresence></div>
           <div className="text-[10px] uppercase tracking-[0.14em] text-ink-muted mt-1.5 font-sans">{x.l}</div>
         </div>
       ))}
@@ -207,10 +208,14 @@ function Events({ invite }: { invite: Invite }) {
 
 function Story({ invite }: { invite: Invite }) {
   const s = invite.story!;
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] });
+  const h = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
   return (
     <section className="py-10">
       <Heading>{s.title}</Heading>
-      <ol className="relative border-l-2 border-accent/50 ml-4 space-y-8">
+      <ol ref={ref} className="relative border-l-2 border-accent/30 ml-4 space-y-8">
+        <motion.span style={{ height: h }} className="absolute -left-[2px] top-0 w-0.5 bg-brand" aria-hidden />
         {s.items.map((it, i) => (
           <Reveal key={it.when} delay={i * 0.08}>
             <li className="pl-7 relative">
@@ -225,23 +230,48 @@ function Story({ invite }: { invite: Invite }) {
   );
 }
 
+const img = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+
+/** A wide photo that drifts slower than the page. */
+function PhotoBand({ invite }: { invite: Invite }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['-12%', '12%']);
+  return (
+    <Reveal>
+      <div ref={ref} className="relative h-[260px] sm:h-[360px] rounded-t-full overflow-hidden shadow-soft">
+        <motion.img style={{ y }} src={img(invite.band[0], 1200)} alt="" className="absolute inset-0 w-full h-[125%] -top-[12%] object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        <OrnamentArt kind={invite.ornament} className="absolute left-1/2 -translate-x-1/2 bottom-4 w-14 h-14 text-white/90" />
+      </div>
+    </Reveal>
+  );
+}
+
 function Gallery({ invite }: { invite: Invite }) {
-  const tints = ['bg-brand/80', 'bg-accent/80', 'bg-brand-dark/80', 'bg-accent/60', 'bg-brand/60', 'bg-brand-dark/60'];
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <section className="py-10">
       <Heading>Moments</Heading>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {invite.gallery.map((caption, i) => (
-          <Reveal key={caption} delay={(i % 3) * 0.06}>
-            <figure className={`relative aspect-[4/5] rounded-2xl overflow-hidden ${tints[i % tints.length]} text-white`}>
-              <OrnamentArt kind={invite.ornament} className="absolute -right-8 -bottom-8 w-40 h-40 opacity-25 text-white" />
-              <ImageIcon className="absolute top-3 left-3 w-5 h-5 opacity-70" />
-              <figcaption className="absolute bottom-3 left-3 right-3 font-display text-lg font-semibold leading-tight">{caption}</figcaption>
-            </figure>
-          </Reveal>
+          <motion.button key={caption} onClick={() => setOpen(i)} initial={{ opacity: 0, y: 30, rotate: i % 2 ? 2 : -2 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: (i % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className={`group relative overflow-hidden rounded-2xl text-white text-left ${i % 3 === 1 ? 'sm:translate-y-6' : ''} ${i === 0 ? 'aspect-[4/5]' : 'aspect-[4/5]'}`} aria-label={`Open photo: ${caption}`}>
+            <img src={img(invite.photos[i][0], 600)} alt={caption} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1.2s]" />
+            <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-transparent" />
+            <figcaption className="absolute bottom-3 left-3 right-3 font-display text-lg font-semibold leading-tight">{caption}</figcaption>
+          </motion.button>
         ))}
       </div>
-      <p className="mt-3 text-center text-xs text-ink-muted font-sans">Your real photos and videos go here.</p>
+      <p className="mt-10 text-center text-xs text-ink-muted font-sans">Sample photos from Unsplash: {[invite.band, ...invite.photos].map(p => p[1]).filter((v, k, a) => a.indexOf(v) === k).map((by, k) => <span key={by}>{k > 0 && ', '}<a href={`https://unsplash.com/@${by}?utm_source=trinity_invitation_prototype&utm_medium=referral`} target="_blank" rel="noreferrer" className="underline">@{by}</a></span>)}. Your own photos go here.</p>
+      <AnimatePresence>
+        {open !== null && (
+          <motion.div className="fixed inset-0 z-[60] bg-black/90 grid place-items-center p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)} role="dialog" aria-modal="true" aria-label={invite.gallery[open]}>
+            <motion.img key={open} src={img(invite.photos[open][0], 1400)} alt={invite.gallery[open]} initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="max-h-[85vh] max-w-full rounded-xl object-contain" />
+            <p className="absolute bottom-6 inset-x-0 text-center text-white font-display text-xl">{invite.gallery[open]}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
