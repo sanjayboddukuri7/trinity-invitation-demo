@@ -180,11 +180,16 @@ function Events({ invite }: { invite: Invite }) {
           const { start, end } = eventTimes(invite, e);
           return (
             <Reveal key={e.name} delay={i * 0.06}>
-              <article className="card p-5 sm:p-6">
-                <div className="flex items-start gap-4">
-                  <span className="w-12 h-12 rounded-2xl bg-brand-soft text-brand grid place-items-center shrink-0"><Icon name={e.icon} /></span>
+              <article className="card relative overflow-hidden p-5 sm:p-6 transition-transform duration-500 hover:-translate-y-1">
+                <span className="absolute left-0 inset-y-0 w-1 bg-brand" aria-hidden />
+                <span className="pointer-events-none absolute -right-2 -bottom-6 text-brand opacity-[0.07]" aria-hidden><Icon name={e.icon} className="w-32 h-32" /></span>
+                <div className="relative flex items-start gap-4">
+                  <span className="w-16 shrink-0 rounded-2xl bg-brand text-white text-center py-2 shadow-glow">
+                    <span className="block font-display text-3xl font-semibold leading-none">{start.getDate()}</span>
+                    <span className="block mt-1 text-[11px] font-sans font-semibold uppercase tracking-[0.14em] text-white/80">{start.toLocaleDateString('en-IN', { month: 'short' })}</span>
+                  </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-2xl font-semibold leading-tight">{e.name}</h3>
+                    <h3 className="font-display text-2xl font-semibold leading-tight flex items-center gap-2"><Icon name={e.icon} className="w-5 h-5 text-accent" />{e.name}</h3>
                     <div className="mt-2 space-y-1 text-sm text-ink-soft">
                       <div className="flex items-center gap-2"><Clock className="w-4 h-4 text-accent shrink-0" /> {fmtShort(start)} · {fmtTime(start)} – {fmtTime(end)}</div>
                       <div className="flex items-start gap-2"><MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" /> <span>{e.venue}, {e.area}</span></div>
@@ -299,7 +304,7 @@ function RsvpSection({ invite }: { invite: Invite }) {
   return (
     <section className="py-10" id="rsvp">
       <Heading>{invite.rsvp.title}</Heading>
-      <Reveal className="card p-6 sm:p-8">
+      <Reveal className="card relative p-6 sm:p-8 shadow-glow ring-1 ring-brand/20">
         {done ? (
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-4" role="status">
             <span className="w-14 h-14 mx-auto rounded-full bg-brand text-white grid place-items-center"><Check className="w-7 h-7" /></span>
