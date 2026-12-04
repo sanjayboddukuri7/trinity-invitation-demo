@@ -90,7 +90,7 @@ function Envelope({ invite, onOpen }: { invite: Invite; onOpen: () => void }) {
       <div className="absolute top-0 inset-x-0 text-[11px] font-sans py-2 bg-black/20 flex justify-center gap-3">
         <span className="font-bold tracking-[0.14em] text-[#f6c66b]">PROTOTYPE</span>
         <span className="text-white/80">Sample invitation by Trinity Tech</span>
-        <a href="#/" className="underline underline-offset-2 text-white/90">All models</a>
+        <a href="#/all" className="underline underline-offset-2 text-white/90">All models</a>
       </div>
       <OrnamentArt kind={invite.ornament} className="absolute w-[560px] h-[560px] opacity-[0.12] text-white" />
       <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.8 }} className="relative">
@@ -423,13 +423,13 @@ function Footer({ invite, next }: { invite: Invite; next?: Invite }) {
       <div className="mt-10 card p-6 font-sans">
         <p className="text-sm text-ink-soft">
           This is a sample <b className="text-ink">{invite.kind.toLowerCase()}</b> invitation from{' '}
-          <a href="#/" className="font-semibold text-brand hover:underline">Invitation (Prototype)</a> by{' '}
+          <a href="#/all" className="font-semibold text-brand hover:underline">Invitation (Prototype)</a> by{' '}
           <a href={TRINITY_URL} target="_blank" rel="noreferrer" className="font-semibold text-brand hover:underline">Trinity Tech</a>.
           The names, venues and dates are made up.
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           <a href={START_PROJECT_URL} target="_blank" rel="noreferrer" className="btn-primary">Get an invitation like this <ArrowUpRight className="w-4 h-4" /></a>
-          {next ? <a href={`#/${next.slug}`} className="btn-ghost">Next: {next.kind} →</a> : <a href="#/" className="btn-ghost">All models</a>}
+          {next ? <a href={`#/${next.slug}`} className="btn-ghost">Next: {next.kind} →</a> : <a href="#/all" className="btn-ghost">All models</a>}
         </div>
         <div className="mt-5"><TrinityCredit /></div>
       </div>
